@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Închiriere apartamente în Danemarca</title>
+  <meta name="description" content="Listă de apartamente de închiriat în Danemarca – Copenhaga, Aarhus, Odense, Aalborg. Filtre rapide și contact proprietar.">
+  <style>
+    :root{
+      --bg:#0f172a;      /* slate-900 */
+      --panel:#111827;   /* gray-900 */
+      --muted:#94a3b8;   /* slate-400 */
+      --card:#0b1222;    
+      --accent:#22d3ee;  /* cyan-400 */
+      --accent-2:#38bdf8;/* sky-400 */
+      --ring:#1f2937;
+      --ok:#10b981;      /* emerald */
+      --warn:#f59e0b;    /* amber */
+      --danger:#ef4444;  /* red */
+      --text:#e5e7eb;    /* gray-200 */
+      --text-strong:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;
+      color:var(--text); background: radial-gradient(1200px 800px at 10% -10%, #1e293b 0%, #0b1020 60%, #050a18 100%);
+    }
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{
+      position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(8px);
+      background:linear-gradient(180deg, rgba(2,6,23,.85), rgba(2,6,23,.6));
+      border-bottom:1px solid rgba(148,163,184,.12);
+    }
+    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px}
+    .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 8px 18px rgba(56,189,248,.35)}
+    .brand span{color:#fff}
+
+    .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center;padding:26px 0}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}}
+
+    .headline{font-size:clamp(28px,4vw,40px); font-weight:800; color:#fff; line-height:1.1;}
+    .sub{color:var(--muted); margin-top:8px}
+
+    .search-panel{
+      background:linear-gradient(180deg, rgba(17,24,39,.7), rgba(15,23,42,.7));
+      border:1px solid rgba(148,163,184,.18);
+      padding:18px; border-radius:var(--radius); box-shadow:var(--shadow)
+    }
+    .row{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    @media (max-width:900px){.row{grid-template-columns:1fr 1fr}}
+    @media (max-width:560px){.row{grid-template-columns:1fr}}
+
+    label{font-size:12px; color:var(--muted); display:block; margin-bottom:6px}
+    select,input{width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(148,163,184,.2); background:#0b1222; color:#e2e8f0; outline:none}
+    select:focus,input:focus{border-color:var(--accent)}
+    .btn{appearance:none; border:0; padding:12px 16px; border-radius:12px; font-weight:700; cursor:pointer; color:#041016; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 10px 20px rgba(56,189,248,.35)}
+
+    .chips{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .chip{padding:8px 10px; border-radius:999px; background:#0b1222; border:1px solid rgba(148,163,184,.18); font-size:12px; cursor:pointer}
+    .chip.active{border-color:var(--accent); color:#8be9ff}
+
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px}
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg, rgba(11,18,34,.95), rgba(5,10,24,.95)); border:1px solid rgba(148,163,184,.15); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
+    .thumb{aspect-ratio:16/10; width:100%; background:#0a152a; position:relative}
+    .thumb::after{content:""; position:absolute; inset:0; background:linear-gradient(135deg, rgba(34,211,238,.18), rgba(56,189,248,.15)); opacity:.35}
+    .thumb svg{position:absolute; inset:0; width:100%; height:100%}
+    .body{padding:14px 14px 16px}
+    .title{font-weight:800; color:#fff}
+    .meta{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:10px 0; color:var(--muted); font-size:14px}
+    .price{font-weight:800; color:#a7f3d0}
+    .pill{padding:6px 10px; border-radius:999px; border:1px solid rgba(148,163,184,.18); font-size:12px}
+
+    .card .actions{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .ghost{background:#0b1222; border:1px solid rgba(148,163,184,.18); color:#cbd5e1}
+
+    .section-title{margin-top:34px; display:flex; justify-content:space-between; align-items:flex-end}
+    .section-title h2{margin:0;font-size:22px;color:#e2e8f0}
+    .section-title small{color:var(--muted)}
+
+    .contact{margin:30px 0; display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    @media (max-width:800px){.contact{grid-template-columns:1fr}}
+    .panel{padding:18px; border-radius:var(--radius); border:1px solid rgba(148,163,184,.18); background:linear-gradient(180deg, rgba(17,24,39,.7), rgba(15,23,42,.7)); box-shadow:var(--shadow)}
+
+    footer{margin:40px 0 24px; color:var(--muted); font-size:13px; text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo"></div><span>NordicRent</span></div>
+      <nav style="display:flex;gap:14px;font-size:14px;color:var(--muted)">
+        <a href="#anunturi" style="color:inherit;text-decoration:none">Anunțuri</a>
+        <a href="#filtre" style="color:inherit;text-decoration:none">Filtre</a>
+        <a href="#contact" style="color:inherit;text-decoration:none">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1 class="headline">Închiriere apartamente în Danemarca</h1>
+        <p class="sub">Copenhaga, Aarhus, Odense, Aalborg • Studio, 2-3 camere • Mobilat / nemobilat • Prețuri în DKK</p>
+        <div class="chips" id="chips-cities">
+          <button class="chip active" data-city="">Toate orașele</button>
+          <button class="chip" data-city="Copenhaga">Copenhaga</button>
+          <button class="chip" data-city="Aarhus">Aarhus</button>
+          <button class="chip" data-city="Odense">Odense</button>
+          <button class="chip" data-city="Aalborg">Aalborg</button>
+        </div>
+      </div>
+      <form class="search-panel" id="filtre">
+        <div class="row">
+          <div>
+            <label>Oraș</label>
+            <select id="city">
+              <option value="">Toate</option>
+              <option>Copenhaga</option>
+              <option>Aarhus</option>
+              <option>Odense</option>
+              <option>Aalborg</option>
+            </select>
+          </div>
+          <div>
+            <label>Camere</label>
+            <select id="rooms">
+              <option value="">Oricâte</option>
+              <option value="1">1 (studio)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+          <div>
+            <label>Preț max (DKK/lună)</label>
+            <input id="price" type="number" placeholder="ex. 12000" min="0" />
+          </div>
+          <div>
+            <label>Mobilat</label>
+            <select id="furnished">
+              <option value="">Indiferent</option>
+              <option value="da">Da</option>
+              <option value="nu">Nu</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+          <button type="button" class="btn" id="apply">Aplică filtre</button>
+          <button type="reset" class="btn ghost" id="reset">Resetează</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="anunturi">
+      <div class="section-title">
+        <h2>Anunțuri active</h2>
+        <small id="count"></small>
+      </div>
+      <div class="grid" id="list"></div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="panel">
+        <h3 style="margin:0 0 8px;color:#fff">Contact proprietar / agent</h3>
+        <p class="sub" style="margin:0 0 14px">Completează detaliile și vei fi contactat rapid.</p>
+        <form onsubmit="event.preventDefault(); alert('Mulțumim! Te vom contacta în curând.'); this.reset();">
+          <div class="row" style="grid-template-columns:1fr 1fr">
+            <div>
+              <label>Nume</label>
+              <input required placeholder="Numele tău" />
+            </div>
+            <div>
+              <label>Email</label>
+              <input required type="email" placeholder="email@exemplu.com" />
+            </div>
+            <div>
+              <label>Telefon</label>
+              <input type="tel" placeholder="ex. +45 12 34 56 78" />
+            </div>
+            <div>
+              <label>Oraș interes</label>
+              <select>
+                <option>Copenhaga</option>
+                <option>Aarhus</option>
+                <option>Odense</option>
+                <option>Aalborg</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label>Mesaj</label>
+            <textarea rows="4" style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:#0b1222;color:#e2e8f0" placeholder="Salut! Sunt interesat(ă) de un apartament de 2 camere..." ></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:12px">
+            <button class="btn">Trimite</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 8px;color:#fff">Informații utile</h3>
+        <ul style="margin:0;padding-left:18px;line-height:1.7">
+          <li>Depozit uzual: 2–3 luni chirie + o lună în avans.</li>
+          <li>Contracte tipice: 12 luni, prelungire posibilă.</li>
+          <li>Documente frecvente: dovadă venit, referințe, <em>CPR</em> (dacă ești deja înregistrat).</li>
+          <li>Utilitățile (apă, încălzire) pot fi incluse sau separate – verifică la fiecare anunț.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> NordicRent • Demo static pentru listarea apartamentelor în Danemarca.
+    </footer>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="thumb" data-thumb>
+        <!-- Placeholder SVG ilustrativ, nu necesită internet -->
+        <svg viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.15"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="#0b1222"/>
+          <rect x="40" y="60" width="300" height="180" rx="16" fill="url(#g)"/>
+          <rect x="380" y="60" width="360" height="120" rx="16" fill="url(#g)"/>
+          <rect x="380" y="200" width="360" height="160" rx="16" fill="url(#g)"/>
+          <rect x="40" y="260" width="300" height="100" rx="16" fill="url(#g)"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+          <div>
+            <div class="title" data-title></div>
+            <div class="meta">
+              <span class="pill" data-city></span>
+              <span>•</span>
+              <span data-rooms></span>
+              <span>•</span>
+              <span data-size></span>
+            </div>
+          </div>
+          <div class="price" data-price></div>
+        </div>
+        <p style="margin:8px 0 12px;color:#cbd5e1" data-desc></p>
+        <div class="actions">
+          <button class="btn" data-contact>Contactează</button>
+          <button class="btn ghost" data-details>Detalii</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const data = [
+      { id:1, title:"Studio modern lângă Østerbro", city:"Copenhaga", rooms:1, size:38, price:10500, furnished:true, desc:"Etaj 3, aproape de metrou, utilități separate." },
+      { id:2, title:"2 camere aproape de universitate", city:"Aarhus", rooms:2, size:52, price:8900, furnished:false, desc:"Balcon luminos, magazin la 2 min, parcare inclusă." },
+      { id:3, title:"3 camere, zonă centrală", city:"Copenhaga", rooms:3, size:76, price:15800, furnished:false, desc:"Clădire istorică, renovat recent, fără lift." },
+      { id:4, title:"Studio compact, cartier liniștit", city:"Odense", rooms:1, size:31, price:6400, furnished:true, desc:"Ideal pentru studenți, aproape de campus." },
+      { id:5, title:"2 camere cu terasă", city:"Aalborg", rooms:2, size:60, price:7700, furnished:true, desc:"Priveliște spre parc, depozit biciclete." },
+      { id:6, title:"3 camere, aproape de port", city:"Aarhus", rooms:3, size:72, price:12100, furnished:false, desc:"Bucătărie open-space, boxă la subsol." },
+      { id:7, title:"2 camere, Kødbyen", city:"Copenhaga", rooms:2, size:55, price:13700, furnished:true, desc:"Mobilat scandinav, aproape de tren." },
+      { id:8, title:"Studio spațios", city:"Aalborg", rooms:1, size:35, price:6100, furnished:false, desc:"Renovat, aproape de supermarket." },
+      { id:9, title:"3 camere, curte comună", city:"Odense", rooms:3, size:80, price:10400, furnished:true, desc:"Încălzire centrală, loc pentru biciclete." }
+    ];
+
+    const list = document.getElementById('list');
+    const count = document.getElementById('count');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+
+    const els = {
+      city: document.getElementById('city'),
+      rooms: document.getElementById('rooms'),
+      price: document.getElementById('price'),
+      furnished: document.getElementById('furnished'),
+      apply: document.getElementById('apply'),
+      reset: document.getElementById('reset')
+    };
+
+    function render(items){
+      list.innerHTML = '';
+      const tpl = document.getElementById('card-template');
+      items.forEach(item=>{
+        const node = tpl.content.cloneNode(true);
+        node.querySelector('[data-title]').textContent = item.title;
+        node.querySelector('[data-city]').textContent = item.city;
+        node.querySelector('[data-rooms]').textContent = `${item.rooms} camere`;
+        node.querySelector('[data-size]').textContent = `${item.size} m²`;
+        node.querySelector('[data-price]').textContent = `${item.price.toLocaleString('ro-DK')} DKK`;
+        node.querySelector('[data-desc]').textContent = item.desc;
+        node.querySelector('[data-contact]').addEventListener('click', ()=>{
+          window.location.hash = '#contact';
+        });
+        node.querySelector('[data-details]').addEventListener('click', ()=>{
+          alert(`${item.title}\n${item.city} • ${item.rooms} camere • ${item.size} m²\nChirie: ${item.price} DKK/lună\nMobilat: ${item.furnished?'Da':'Nu'}`);
+        });
+        list.appendChild(node);
+      });
+      count.textContent = `${items.length} rezultate`;
+    }
+
+    function applyFilters(){
+      const c = els.city.value;
+      const r = Number(els.rooms.value||0);
+      const p = Number(els.price.value||Infinity);
+      const f = els.furnished.value;
+      const items = data.filter(it=>{
+        if(c && it.city!==c) return false;
+        if(r && it.rooms!==r) return false;
+        if(isFinite(p) && it.price>p) return false;
+        if(f==="da" && !it.furnished) return false;
+        if(f==="nu" && it.furnished) return false;
+        return true;
+      });
+      render(items);
+    }
+
+    els.apply.addEventListener('click', applyFilters);
+    els.reset.addEventListener('click', ()=>{ setTimeout(()=>{ render(data); }, 0); });
+
+    // Chips pentru orașe
+    document.getElementById('chips-cities').addEventListener('click', (e)=>{
+      const btn = e.target.closest('.chip');
+      if(!btn) return;
+      [...e.currentTarget.children].forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+      const city = btn.dataset.city || '';
+      els.city.value = city;
+      applyFilters();
+    });
+
+    // inițial
+    render(data);
+  </script>
+</body>
+</html>
